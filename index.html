@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091315"><meta name="description" content="Meseg by X — тёмный мессенджер с бирюзовым акцентом.">
+<title>Meseg by X</title>
+<style>
+:root{--bg:#091315;--panel:#142326;--panel2:#1a2c2f;--teal:#20d9d0;--muted:#91a8a8;--line:#ffffff12;--text:#f2ffff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.app{max-width:520px;min-height:100dvh;margin:auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
+header{padding:calc(18px + env(safe-area-inset-top)) 20px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1px}.brand-x{color:var(--teal);text-shadow:0 0 12px #20d9d0b0;margin-left:5px}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:var(--panel);color:var(--teal);font-size:22px}
+main{flex:1;padding:8px 18px 24px;overflow:auto}.heading{font-size:24px;font-weight:750;margin:8px 0 18px}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:0 14px;height:48px;margin-bottom:18px;color:var(--muted)}
+.search input{width:100%;background:none;border:0;outline:0;color:var(--text)}
+.chat{display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none}
+.avatar{height:49px;width:49px;border-radius:50%;display:grid;place-items:center;background:#17494a;color:var(--teal);font-weight:800;font-size:18px;flex-shrink:0}
+.chatmeta{flex:1;min-width:0}.chatname{font-weight:700;margin-bottom:5px}.preview{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:11px;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-top:1px solid var(--line);padding:12px 6px calc(10px + env(safe-area-inset-bottom));position:sticky;bottom:0}
+.tab{background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px}.tab .ico{font-size:20px}.tab.active{color:var(--teal)}
+.card{background:var(--panel);border-radius:18px;padding:18px;margin-bottom:13px}.profile{text-align:center;padding:24px 18px}.bigavatar{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:#17494a;color:var(--teal);font-size:32px;font-weight:800;margin:0 auto 14px;box-shadow:0 0 24px #20d9d022}
+.primary{background:var(--teal);color:#062021;border-radius:12px;padding:12px 17px;font-weight:750}.secondary{background:var(--panel2);border-radius:12px;padding:11px 15px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-label{color:var(--teal);font-weight:750;margin-bottom:14px}.setting{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.setting:last-child{border:0}.setting button{background:none;text-align:left}
+input[type=text],textarea{width:100%;background:#091719;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);margin-top:6px}
+label{display:block;color:#c5d5d5;font-size:13px;margin:12px 0}.switch{accent-color:var(--teal);width:20px;height:20px}
+.chatpage{position:absolute;inset:0;background:var(--bg);z-index:5;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}.chathead{background:var(--panel);padding:14px 16px;display:flex;align-items:center;gap:12px}.back{font-size:27px;color:var(--teal);background:none}.messages{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.bubble{padding:12px 14px;max-width:82%;background:#173638;border-radius:16px 16px 16px 5px;line-height:1.4;overflow-wrap:anywhere}.mine{align-self:flex-end;background:#087f7b;border-radius:16px 16px 5px 16px}.composer{display:flex;gap:9px;padding:12px;background:var(--panel);padding-bottom:calc(12px + env(safe-area-inset-bottom))}.composer input{margin:0;border:0;border-radius:24px;flex:1;min-width:0}.send{width:46px;border-radius:50%;background:var(--teal);color:#062021;font-weight:800}
+.toast{padding:8px 12px;text-align:center;color:var(--muted);font-size:11px}.hidden{display:none!important}
+@media(min-width:700px){body{padding:24px 0}.app{min-height:calc(100vh - 48px);border:1px solid #ffffff16;border-radius:24px;overflow:hidden;box-shadow:0 20px 80px #0008}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand">Meseg by<span class="brand-x">X</span></div><button class="iconbtn" id="newChat" aria-label="Новое сообщение">＋</button></header>
+<main id="main"></main>
+<nav>
+<button class="tab active" data-tab="chats"><span class="ico">▣</span>Чаты</button>
+<button class="tab" data-tab="friends"><span class="ico">♧</span>Друзья</button>
+<button class="tab" data-tab="profile"><span class="ico">◉</span>Профиль</button>
+<button class="tab" data-tab="settings"><span class="ico">⚙</span>Настройки</button>
+</nav>
+<div class="chatpage" id="chatPage">
+ <div class="chathead"><button class="back" id="back">‹</button><div class="avatar" id="chatAvatar">A</div><div><b id="chatTitle">Alex</b><div class="small" style="color:var(--teal)">Демо-переписка</div></div></div>
+ <div class="messages" id="messages"></div>
+ <form class="composer" id="composer"><input id="messageInput" type="text" placeholder="Сообщение…" autocomplete="off"><button class="send">➤</button></form>
+</div>
+<div class="toast" id="toast">Демонстрационная версия · сообщения не отправляются в интернет</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const chats=[{name:"Alex",text:"Привет! Как дела?",time:"14:32",letter:"A"},{name:"Max",text:"Увидимся завтра!",time:"13:50",letter:"M"},{name:"Sofia",text:"Отправила фото",time:"12:15",letter:"S"},{name:"Daniel",text:"Спасибо 🙂",time:"Вчера",letter:"D"}];
+let page="chats",current="",profile={name:"Мой профиль",username:"meseg_user",about:"Привет! Я использую Meseg by X."};
+let conversation={Alex:[["in","Привет! Как дела?"]],Max:[["in","Увидимся завтра!"]],Sofia:[["in","Отправила фото"]],Daniel:[["in","Спасибо 🙂"]]};
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===page));
+ const m=$("#main");
+ if(page==="chats"){m.innerHTML=`<div class="heading">Сообщения</div><div class="search">⌕ <input id="search" placeholder="Поиск чатов"></div><div id="chatlist"></div>`;drawChats();$("#search").addEventListener("input",drawChats)}
+ if(page==="friends"){m.innerHTML=`<div class="heading">Друзья</div><div class="card" style="text-align:center;padding:35px 18px"><div class="bigavatar">♧</div><b>Пока здесь пусто</b><p class="muted small">Поиск и добавление друзей появятся после подключения настоящих аккаунтов.</p></div>`}
+ if(page==="profile"){m.innerHTML=`<div class="heading">Профиль</div><div class="card profile"><div class="bigavatar">${escapeHTML((profile.name[0]||"X").toUpperCase())}</div><h2 style="margin:0 0 5px">${escapeHTML(profile.name)}</h2><div style="color:var(--teal)">@${escapeHTML(profile.username)}</div><p class="muted">${escapeHTML(profile.about)}</p><button class="primary" id="editProfile">Изменить профиль</button></div><div class="row"><div class="card" style="flex:1;text-align:center"><b style="font-size:24px;color:var(--teal)">0</b><div class="small muted">Друзей</div></div><div class="card" style="flex:1;text-align:center"><b style="font-size:24px;color:var(--teal)">0</b><div class="small muted">Публикаций</div></div></div>`;$("#editProfile").onclick=editProfile}
+ if(page==="settings"){m.innerHTML=`<div class="heading">Настройки</div>
+ <div class="card"><div class="section-label">Внешний вид</div><div class="setting"><span>Тёмная тема</span><b style="color:var(--teal)">Включена ✓</b></div><div class="setting"><span>Бирюзовый акцент</span><b style="color:var(--teal)">Включён ✓</b></div></div>
+ <div class="card"><div class="section-label">Уведомления</div><div class="setting"><span>Звуки уведомлений</span><input class="switch" type="checkbox" checked></div><div class="setting"><span>Предпросмотр сообщений</span><input class="switch" type="checkbox" checked></div></div>
+ <div class="card"><div class="section-label">Конфиденциальность</div><div class="setting"><button data-info="Настройки видимости появятся в полной версии.">Видимость профиля</button><span>›</span></div><div class="setting"><button data-info="Список блокировок появится в полной версии.">Заблокированные пользователи</button><span>›</span></div></div>
+ <div class="card"><div class="section-label">Приложение</div><div class="setting"><span>Язык</span><b>Русский</b></div><div class="setting"><button data-info="Meseg by X — демонстрационная веб-версия.">О приложении</button><span>›</span></div></div>`;
+ m.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=>toast(b.dataset.info))}
+}
+function drawChats(){let q=($("#search")?.value||"").toLowerCase();$("#chatlist").innerHTML=chats.filter(c=>(c.name+c.text).toLowerCase().includes(q)).map(c=>`<button class="chat" data-name="${c.name}"><span class="avatar">${c.letter}</span><span class="chatmeta"><span class="chatname">${c.name}</span><span class="preview">${escapeHTML(c.text)}</span></span><span class="time">${c.time}</span></button>`).join("");$("#chatlist").querySelectorAll("[data-name]").forEach(b=>b.onclick=()=>openChat(b.dataset.name))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(s){$("#toast").textContent=s}
+function openChat(n){current=n;$("#chatTitle").textContent=n;$("#chatAvatar").textContent=n[0];$("#messages").innerHTML="";(conversation[n]||[]).forEach(([who,msg])=>addBubble(who,msg));$("#chatPage").style.display="flex";$("#messageInput").focus()}
+function addBubble(who,msg){let d=document.createElement("div");d.className="bubble "+(who==="out"?"mine":"");d.textContent=msg;$("#messages").append(d);$("#messages").scrollTop=$("#messages").scrollHeight}
+$("#back").onclick=()=>$("#chatPage").style.display="none";
+$("#composer").onsubmit=e=>{e.preventDefault();let input=$("#messageInput"),v=input.value.trim();if(!v)return;(conversation[current]??=[]).push(["out",v]);addBubble("out",v);input.value="";toast("Сообщение сохранено только в этом браузере")};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.tab;render()});
+function editProfile(){const m=$("#main");m.innerHTML=`<div class="heading">Изменить профиль</div><div class="card"><form id="profileForm"><label>Имя<input id="pname" type="text" maxlength="35" value="${escapeHTML(profile.name)}"></label><label>Имя пользователя<input id="puser" type="text" maxlength="25" value="${escapeHTML(profile.username)}"></label><label>О себе<textarea id="pabout" rows="3" maxlength="120">${escapeHTML(profile.about)}</textarea></label><button class="primary">Сохранить</button> <button type="button" class="secondary" id="cancel">Отмена</button></form></div>`;$("#cancel").onclick=()=>{page="profile";render()};$("#profileForm").onsubmit=e=>{e.preventDefault();profile={name:$("#pname").value.trim()||"Мой профиль",username:$("#puser").value.trim().replace(/^@/,"")||"meseg_user",about:$("#pabout").value.trim()};page="profile";render();toast("Профиль обновлён в этом браузере")}}
+$("#newChat").onclick=()=>{toast("Создание настоящих чатов появится после подключения сервера")};
+render();
+</script>
+</body></html>
