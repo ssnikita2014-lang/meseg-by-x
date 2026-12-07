@@ -1,10 +1,12 @@
-name: Deploy Calculator to GitHub Pages
+name: Deploy Meseg by X and Calculator to GitHub Pages
 
 on:
   push:
     branches:
       - main
     paths:
+      - 'Index.html'
+      - 'index.html'
       - 'calculator/**'
       - '.github/workflows/deploy-calculator.yml'
   workflow_dispatch:
@@ -29,10 +31,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload Calculator site
+      - name: Upload Meseg by X and Calculator
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './calculator'
+          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
