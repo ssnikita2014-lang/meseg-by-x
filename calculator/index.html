@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10191d">
+<title>Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#10191d;--panel:#1b292d;--key:#26383c;--accent:#12a99e;--accent2:#48dccb;--muted:#91a8aa;--text:#f2fbfa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#193236 0,var(--bg) 58%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.app{width:min(100%,440px);padding:18px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 18px}.brand{font-size:25px;font-weight:750;letter-spacing:-.7px}.brand span{color:var(--accent2)}.actions{display:flex;gap:8px}.iconbtn{border:1px solid #345056;background:var(--panel);color:var(--accent2);border-radius:13px;width:42px;height:42px;font-size:19px}
+.display{background:linear-gradient(145deg,#1c2b30,#172428);border:1px solid #2c4449;border-radius:22px;padding:18px 18px 16px;min-height:142px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-shadow:0 12px 35px #0003}.small{color:var(--muted);font-size:14px;min-height:20px;overflow-wrap:anywhere;text-align:right}.output{font-size:clamp(32px,9vw,46px);font-weight:650;letter-spacing:-1.3px;text-align:right;overflow-wrap:anywhere;min-height:54px}.status{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:1.2px;margin:17px 4px 10px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{height:61px;border:1px solid #31464a;border-radius:17px;background:var(--key);color:var(--text);font-size:21px;font-weight:550;box-shadow:0 4px 0 #0b1417;touch-action:manipulation}.key:active,.iconbtn:active{transform:translateY(2px);filter:brightness(1.2)}.key.fn{color:var(--accent2);font-size:17px;background:#1b3034}.key.op{background:#145e5b;color:#fff}.key.equal{background:linear-gradient(145deg,#16b5a8,#087b75);color:white;font-size:25px}.key.wide{grid-column:span 2}.scientific{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.scientific.show{display:grid}.scientific .key{height:47px;font-size:15px;border-radius:13px}.bottom{display:flex;justify-content:center;color:#688285;font-size:11px;letter-spacing:1.5px;margin-top:22px}.panel{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:flex-end;justify-content:center}.panel.open{display:flex}.sheet{width:min(100%,480px);max-height:78vh;overflow:auto;background:#172529;border:1px solid #345056;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:20px;font-weight:700}.close{background:none;border:0;color:var(--accent2);font-size:25px}.historyitem{padding:12px 4px;border-bottom:1px solid #2b4145}.historyitem button{background:none;border:0;color:var(--text);width:100%;text-align:right;font-size:17px}.historyitem small{display:block;color:var(--muted);margin-bottom:5px}.empty{color:var(--muted);text-align:center;padding:30px 0}.settingrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #2b4145}.settingrow select{background:#26383c;color:white;border:1px solid #456065;border-radius:10px;padding:9px}.clear{margin-top:14px;background:#26383c;border:1px solid #456065;color:var(--accent2);border-radius:12px;padding:11px 15px}
+@media(max-height:740px){.key{height:53px}.app{padding-top:8px}.display{min-height:118px}.scientific .key{height:41px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand">Calculator<span>.</span></div><div class="actions"><button class="iconbtn" id="historyBtn" aria-label="History">↶</button><button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙</button></div></header>
+<section class="display" aria-live="polite"><div class="small" id="expression">Ready</div><div class="output" id="result">0</div></section>
+<div class="status"><span>ADVANCED</span><span id="angleLabel">DEG</span></div>
+<div class="scientific" id="scientific">
+<button class="key fn" data-insert="sin(">sin</button><button class="key fn" data-insert="cos(">cos</button><button class="key fn" data-insert="tan(">tan</button><button class="key fn" data-insert="sqrt(">√</button>
+<button class="key fn" data-insert="ln(">ln</button><button class="key fn" data-insert="log(">log</button><button class="key fn" data-insert="π">π</button><button class="key fn" data-insert="^">xʸ</button>
+<button class="key fn" data-insert="(">(</button><button class="key fn" data-insert=")">)</button><button class="key fn" data-insert="!">x!</button><button class="key fn" data-insert="÷">÷</button>
+</div>
+<section class="grid" id="keys">
+<button class="key fn" data-action="clear">AC</button><button class="key fn" data-action="sign">±</button><button class="key fn" data-insert="%">%</button><button class="key op" data-insert="÷">÷</button>
+<button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key op" data-insert="×">×</button>
+<button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key op" data-insert="−">−</button>
+<button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key op" data-insert="+">+</button>
+<button class="key fn" data-action="back">⌫</button><button class="key" data-insert="0">0</button><button class="key" data-insert=".">.</button><button class="key equal" data-action="equals">=</button>
+<button class="key fn wide" data-action="toggleSci">ƒx  Scientific</button><button class="key fn wide" data-action="copy">Copy result</button>
+</section>
+<div class="bottom">MADE FOR IPHONE · DARK TURQUOISE</div>
+</main>
+<div class="panel" id="historyPanel"><div class="sheet"><div class="sheethead">Calculation history<button class="close" data-close="historyPanel">×</button></div><div id="historyList"></div><button class="clear" id="clearHistory">Clear history</button></div></div>
+<div class="panel" id="settingsPanel"><div class="sheet"><div class="sheethead">Settings<button class="close" data-close="settingsPanel">×</button></div><div class="settingrow"><span>Angle unit</span><select id="angleMode"><option value="DEG">Degrees (DEG)</option><option value="RAD">Radians (RAD)</option></select></div><div class="settingrow"><span>Scientific keypad</span><input id="sciSetting" type="checkbox" checked></div><p style="color:#91a8aa;font-size:13px">Your history and preferences are stored on this device.</p></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let expr="",last=0,justSolved=false,history=[];
+try{history=JSON.parse(localStorage.getItem("calc-history")||"[]")}catch{}
+let angle=localStorage.getItem("calc-angle")||"DEG";
+$("angleMode").value=angle;$("angleLabel").textContent=angle;
+function render(){ $("expression").textContent=expr||"Ready";$("result").textContent=expr?preview():"0"; }
+function preview(){try{return fmt(evaluate(expr))}catch{return " "}}
+function fmt(n){if(!Number.isFinite(n))throw Error("Invalid result");if(Math.abs(n)<1e-12)n=0;return Number(n.toPrecision(11)).toLocaleString("en-US",{maximumFractionDigits:10,useGrouping:true})}
+function tokenize(s){
+ s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"pi").replace(/√/g,"sqrt");
+ const raw=s.match(/(?:\d+\.?\d*|\.\d+)|(?:sin|cos|tan|sqrt|ln|log|pi)|[()+\-*/^%!]/gi)||[];
+ if(raw.join("")!==s.replace(/\s/g,""))throw Error("Invalid input");
+ let t=raw.map(x=>/^\d|^\./.test(x)?{v:Number(x),type:"num"}:{v:x.toLowerCase(),type:"op"});
+ let out=[];for(let i=0;i<t.length;i++){let a=t[i],p=out[out.length-1];if(p&&((p.type==="num"||p.v===")"||p.v==="!"||p.v==="pi")&&(a.type==="num"||a.v==="("||["sin","cos","tan","sqrt","ln","log","pi"].includes(a.v))))out.push({v:"*",type:"op"});out.push(a)}return out;
+}
+function evaluate(s){
+ if(!s.trim())return 0;let ts=tokenize(s),pos=0;
+ const peek=()=>ts[pos],take=()=>ts[pos++];
+ function primary(){let t=take();if(!t)throw Error("Incomplete");if(t.type==="num")return t.v;if(t.v==="pi")return Math.PI;if(t.v==="("){let v=add();if(!peek()||take().v!==")")throw Error("Missing )");return v}
+ if(["sin","cos","tan","sqrt","ln","log"].includes(t.v)){let v=primary();if(t.v==="sqrt")return Math.sqrt(v);if(t.v==="ln")return Math.log(v);if(t.v==="log")return Math.log10(v);let a=angle==="DEG"?v*Math.PI/180:v;return Math[t.v](a)}
+ if(t.v==="-")return -primary();if(t.v==="+")return primary();throw Error("Unexpected token")}
+ function postfix(){let v=primary();while(peek()&&(peek().v==="!"||peek().v==="%")){let op=take().v;if(op==="%")v/=100;else{if(v<0||v>170||!Number.isInteger(v))throw Error("Factorial requires an integer from 0 to 170");let n=1;for(let i=2;i<=v;i++)n*=i;v=n}}return v}
+ function power(){let v=postfix();if(peek()&&peek().v==="^"){take();v=Math.pow(v,unary())}return v}
+ function unary(){if(peek()&&(peek().v==="+"||peek().v==="-")){let op=take().v;return (op==="-"?-1:1)*unary()}return power()}
+ function mul(){let v=unary();while(peek()&&["*","/"].includes(peek().v)){let op=take().v,b=unary();v=op==="*"?v*b:v/b}return v}
+ function add(){let v=mul();while(peek()&&["+","-"].includes(peek().v)){let op=take().v,b=mul();v=op==="+"?v+b:v-b}return v}
+ let value=add();if(pos!==ts.length)throw Error("Invalid expression");if(!Number.isFinite(value))throw Error("Math error");return value;
+}
+function insert(v){if(justSolved&&!["+","+","−","×","÷","^","%","!"].includes(v))expr="";justSolved=false;if(expr.length<100)expr+=v;render()}
+function solve(){if(!expr)return;try{let value=evaluate(expr);last=value;history.unshift({e:expr,r:fmt(value)});history=history.slice(0,40);localStorage.setItem("calc-history",JSON.stringify(history));$("expression").textContent=expr+" =";$("result").textContent=fmt(value);expr=String(Number(value.toPrecision(12)));justSolved=true}catch(e){$("result").textContent="Error";$("expression").textContent=e.message}}
+function act(a){if(a==="clear"){expr="";justSolved=false;render()}if(a==="back"){expr=expr.slice(0,-1);justSolved=false;render()}if(a==="equals")solve();if(a==="sign"){if(expr)insert("×−1")}if(a==="toggleSci")$("scientific").classList.toggle("show");if(a==="copy"){navigator.clipboard?.writeText(String(last)).then(()=>{$("expression").textContent="Copied!"}).catch(()=>{$("expression").textContent="Copy unavailable"})}}
+document.querySelectorAll("[data-insert]").forEach(b=>b.addEventListener("click",()=>insert(b.dataset.insert)));
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.action)));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).classList.remove("open")));
+$("historyBtn").onclick=()=>{drawHistory();$("historyPanel").classList.add("open")};
+$("settingsBtn").onclick=()=>$("settingsPanel").classList.add("open");
+$("angleMode").onchange=e=>{angle=e.target.value;localStorage.setItem("calc-angle",angle);$("angleLabel").textContent=angle;render()};
+$("sciSetting").onchange=e=>$("scientific").classList.toggle("show",e.target.checked);
+$("clearHistory").onclick=()=>{history=[];localStorage.removeItem("calc-history");drawHistory()};
+function drawHistory(){$("historyList").innerHTML=history.length?history.map((h,i)=>'<div class="historyitem"><small>'+escapeHtml(h.e)+'</small><button data-history="'+i+'">'+escapeHtml(h.r)+'</button></div>').join():'<div class="empty">No calculations yet</div>';document.querySelectorAll("[data-history]").forEach(b=>b.onclick=()=>{expr=history[Number(b.dataset.history)].e;justSolved=false;render();$("historyPanel").classList.remove("open")})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.addEventListener("keydown",e=>{if(/^[0-9.]$/.test(e.key))insert(e.key);else if(["+","-","*","/","(",")","%","^"].includes(e.key))insert(({ "*":"×","/":"÷","-":"−"}[e.key]||e.key));else if(e.key==="Enter"||e.key==="=")solve();else if(e.key==="Backspace")act("back");else if(e.key==="Escape")act("clear")});
+render();
+})();
+</script>
+</body></html>
